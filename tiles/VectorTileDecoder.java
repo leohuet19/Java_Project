@@ -51,8 +51,8 @@ public final class VectorTileDecoder {
     int end = data.length;
     while (position < end) {
       long tag = readVarint();
-      int field = (int) (tag >>> ???);
-      int wireType = (int) (tag & ???);
+      int field = (int) (tag >>> 3);
+      int wireType = (int) (tag & 0x7);
       if (field == 3 && wireType == 2) {
         int length = (int) readVarint();
         int layerEnd = position + length;
@@ -115,8 +115,8 @@ public final class VectorTileDecoder {
 
     while (position < end) {
       long tag = readVarint();
-      int field = (int) (tag >>> ???);
-      int wireType = (int) (tag & ???);
+      int field = (int) (tag >>> 3);
+      int wireType = (int) (tag & 0x7);
       switch (field) {
         case 2 -> readPacked(wireType, tags);
         case 3 -> geometryType = (int) readVarint();
@@ -218,8 +218,8 @@ public final class VectorTileDecoder {
     String result = "";
     while (position < end) {
       long tag = readVarint();
-      int field = (int) (tag >>> ???);
-      int wireType = (int) (tag & ???);
+      int field = (int) (tag >>> 3);
+      int wireType = (int) (tag & 0x7);
       switch (field) {
         case 1 -> result = readString();
         case 2 -> result = String.valueOf(Float.intBitsToFloat(readFixed32()));
